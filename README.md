@@ -76,6 +76,8 @@ Edit `include/secrets.h`:
 
 `secrets.h` is listed in `.gitignore` — it will never be committed.
 
+> **Country code**: near the top of `main.cpp`, `#define COUNTRY_CODE "BE"` sets the Spotify market used for track lookups. Change it to your own two-letter country code if needed (e.g. `"US"`, `"FR"`).
+
 ### 3. Create a Spotify app
 
 1. Go to the [Spotify Developer Dashboard](https://developer.spotify.com/dashboard)
@@ -115,15 +117,19 @@ pio run --target upload
 
 ## Runtime behaviour
 
+The bouncing dot on the LED matrix is driven by a **hardware timer ISR** (FspTimer, 12.5 Hz) and runs independently of all other code, including blocking WiFi and HTTPS calls. It is active from the moment `setup()` starts.
+
 | State | LCD | LED matrix |
 |---|---|---|
 | Connecting to WiFi | `Connecting WiFi` | Bouncing dot |
-| Getting Spotify token | `Getting token...` | — |
-| Ready | `Spotify Ready!` | — |
+| Getting Spotify token | `Getting token...` | Bouncing dot |
+| Ready | `Spotify Ready!` | Bouncing dot |
+| Fetching current track | `...` | Bouncing dot |
 | Song playing | Line 1: track name / Line 2: artist | Bouncing dot |
 | Nothing playing | `Nothing playing` | Bouncing dot |
 | Request timed out | `Timeout...` | Bouncing dot |
 | WiFi lost | `WiFi lost...` | Bouncing dot (reconnecting) |
+| No refresh token set (halted) | `Run py script!` | Bouncing dot |
 
 The track is refreshed every **10 seconds**. The access token is automatically renewed using the refresh token before it expires (tokens last 1 hour).
 
@@ -151,3 +157,4 @@ The track is refreshed every **10 seconds**. The access token is automatically r
 | `WiFiS3` | WiFi driver for UNO R4 (bundled with UNO R4 board package) |
 | `ArduinoHttpClient` | HTTPS requests over `WiFiSSLClient` |
 | `ArduinoJson` | JSON parsing with memory filter |
+| `FspTimer` | Hardware timer for non-blocking dot animation ISR (bundled with UNO R4 board package) |
