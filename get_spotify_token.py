@@ -8,11 +8,7 @@ Usage:  python get_spotify_token.py
 import base64, json, threading, webbrowser, urllib.request
 import http.server, socketserver
 from urllib.parse import urlencode, parse_qs, urlparse
-
-# ── your Spotify app credentials ─────────────────────────────
-CLIENT_ID     = "30255acd04314beba2cfb82f9a9f62cc"
-CLIENT_SECRET = "2d8bc52eff5c490785e0c4faf8680dbf"
-# ─────────────────────────────────────────────────────────────
+from spotify_secrets import CLIENT_ID, CLIENT_SECRET  # not in git — see spotify_secrets.py.example
 
 REDIRECT_URI = "http://127.0.0.1:8888/callback"   # loopback IP required by Spotify
 SCOPE        = "user-read-currently-playing"

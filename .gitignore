@@ -4,5 +4,6 @@
 .vscode/launch.json
 .vscode/ipch
 
-# Secret credentials — never commit this file
+# Secret credentials — never commit these files
 include/secrets.h
+spotify_secrets.py
